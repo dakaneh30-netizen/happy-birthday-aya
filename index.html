@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday Aya</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+      background-size: 800% 800%;
+      animation: gradientShift 20s ease infinite;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      overflow-x: hidden;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 2.5em;
+      color: red;
+      -webkit-text-stroke: 1px black;
+      text-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    }
+
+    /* زر القلب */
+    .heart-button {
+      background-color: red;
+      color: white;
+      font-size: 1.5em;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      margin-top: 16px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      transition: transform 0.2s ease;
+    }
+    .heart-button:hover { transform: scale(1.1); }
+
+    #message {
+      display: none;
+      margin-top: 16px;
+      font-size: 1.3em;
+      color: white;
+      text-shadow: 1px 1px 2px black;
+    }
+
+    /* الصور */
+    .floating-img {
+      position: absolute;
+      bottom: -120px;
+      width: 100px; /* تصغير الصور */
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      animation: floatUp 15s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-120vh); opacity: 0; }
+    }
+
+    /* الرموز العائمة */
+    .floating-symbol {
+      position: absolute;
+      bottom: -100px;
+      font-size: 2em;
+      animation: floatUp 12s linear infinite;
+    }
+
+    /* الفيديو */
+    .birthday-video {
+      width: 100%;
+      max-width: 350px;
+      height: auto;
+      display: block;
+      margin: 20px auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    audio {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉🎂 Happy Birthday Aya 🎂🎉</h1>
+
+  <!-- زر القلب والرسالة -->
+  <button class="heart-button" onclick="showMessage()">❤️ Aya ❤️</button>
+  <div id="message">I love you so much Aya ❤️🌹🎈</div>
+
+  <!-- صور عائمة -->
+  <img src="aya.jpg"  class="floating-img" style="left:15%; animation-delay:2s;">
+  <img src="aya1.jpg" class="floating-img" style="left:30%; animation-delay:4s;">
+  <img src="aya2.jpg" class="floating-img" style="left:45%; animation-delay:6s;">
+  <img src="aya3.jpg" class="floating-img" style="left:60%; animation-delay:8s;">
+  <img src="aya5.jpg" class="floating-img" style="left:75%; animation-delay:10s;"> <!-- الصورة الجديدة -->
+
+  <!-- رموز عائمة -->
+  <div class="floating-symbol" style="left:10%; animation-delay:1s;">❤️</div>
+  <div class="floating-symbol" style="left:25%; animation-delay:3s;">🌹</div>
+  <div class="floating-symbol" style="left:40%; animation-delay:5s;">🎈</div>
+  <div class="floating-symbol" style="left:55%; animation-delay:7s;">💖</div>
+  <div class="floating-symbol" style="left:70%; animation-delay:9s;">🌸</div>
+  <div class="floating-symbol" style="left:85%; animation-delay:11s;">🎂</div>
+
+  <!-- الفيديو -->
+  <video src="aya4.mp4" controls autoplay class="birthday-video"></video>
+
+  <!-- الموسيقى -->
+  <audio src="birthday-song.mp3" controls autoplay loop></audio>
+
+  <script>
+    function showMessage() {
+      const msg = document.getElementById("message");
+      msg.style.display = "block";
+      msg.animate(
+        [
+          { transform: "translateY(10px)", opacity: 0 },
+          { transform: "translateY(0)", opacity: 1 }
+        ],
+        { duration: 400, easing: "ease-out" }
+      );
+    }
+  </script>
+</body>
+</html>
